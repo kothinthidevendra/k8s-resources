@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mongodb
+  namespace: roboshop
+spec:
+  containers:
+  - name: mongodb
+    image: joindevops/mongodb:1.0.0
+    volumeMounts:
+    - name: mongodb-data
+      mountPath: /data
+  volumes:
+  - name: mongodb-data
+    persistentVolumeClaim:
+      claimName: mongodb
